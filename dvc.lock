@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  process_data:
+    cmd: python scripts/process_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: ff39a3b81cba289f4a4cfdcf0d3133bd.dir
+      size: 9345
+      nfiles: 1
+    - path: scripts/process_data.py
+      hash: md5
+      md5: a4c19017ba5ffb1cf96be7437784fee6
+      size: 1138
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 0d6ded50babe2f8525e263d9bbaf1e0a.dir
+      size: 10243
+      nfiles: 1
+  finetune_model:
+    cmd: python scripts/finetune_model.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 0d6ded50babe2f8525e263d9bbaf1e0a.dir
+      size: 10243
+      nfiles: 1
+    - path: scripts/finetune_model.py
+      hash: md5
+      md5: a07e7d33826d69b19db70b56c84b2690
+      size: 2599
+    outs:
+    - path: data/models
+      hash: md5
+      md5: 45e709575fefeb7742b026db51141b9f.dir
+      size: 1320334868
+      nfiles: 22
+    - path: metrics.json
+      hash: md5
+      md5: ca14fbc0819367fb9bf1c521552f60ca
+      size: 138
